@@ -1,0 +1,9 @@
+{
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "./assets",
+  "newLinkFormat": "relative",
+  "promptDelete": false,
+  "showLineNumber": true,
+  "readableLineLength": true,
+  "showInlineTitle": true
+}

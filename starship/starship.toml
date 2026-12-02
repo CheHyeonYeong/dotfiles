@@ -1,0 +1,91 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# D2Coding has no Nerd Font glyphs, so every symbol is plain text.
+add_newline = true
+
+format = """
+$directory$git_branch$git_state$git_status\
+$nodejs$java$kotlin$gradle$python$golang$rust$terraform$docker_context\
+$cmd_duration
+$character"""
+
+[character]
+success_symbol = '[>](bold green)'
+error_symbol = '[>](bold red)'
+
+[directory]
+truncation_length = 4
+truncate_to_repo = true
+read_only = ' (read-only)'
+style = 'bold cyan'
+
+[git_branch]
+symbol = 'branch '
+format = 'on [$symbol$branch(:$remote_branch)]($style) '
+style = 'bold purple'
+
+[git_state]
+format = '[\($state( $progress_current/$progress_total)\)]($style) '
+rebase = 'REBASING'
+merge = 'MERGING'
+revert = 'REVERTING'
+cherry_pick = 'CHERRY-PICKING'
+bisect = 'BISECTING'
+am = 'AM'
+am_or_rebase = 'AM/REBASE'
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = 'bold yellow'
+conflicted = 'conflicted:${count} '
+ahead = 'ahead:${count} '
+behind = 'behind:${count} '
+diverged = 'diverged(ahead:${ahead_count} behind:${behind_count}) '
+up_to_date = ''
+untracked = 'untracked:${count} '
+stashed = 'stashed:${count} '
+modified = 'modified:${count} '
+staged = 'staged:${count} '
+renamed = 'renamed:${count} '
+deleted = 'deleted:${count} '
+typechanged = 'typechanged:${count} '
+
+[nodejs]
+symbol = 'node '
+format = 'via [$symbol($version )]($style)'
+
+[java]
+symbol = 'java '
+format = 'via [$symbol($version )]($style)'
+
+[kotlin]
+symbol = 'kotlin '
+format = 'via [$symbol($version )]($style)'
+
+[gradle]
+symbol = 'gradle '
+format = 'via [$symbol($version )]($style)'
+
+[python]
+symbol = 'python '
+format = 'via [$symbol$pyenv_prefix($version )(\($virtualenv\) )]($style)'
+
+[golang]
+symbol = 'go '
+format = 'via [$symbol($version )]($style)'
+
+[rust]
+symbol = 'rust '
+format = 'via [$symbol($version )]($style)'
+
+[terraform]
+symbol = 'terraform '
+format = 'via [$symbol$workspace ]($style)'
+
+[docker_context]
+symbol = 'docker '
+format = 'via [$symbol$context ]($style)'
+
+[cmd_duration]
+min_time = 2000
+format = 'took [$duration]($style) '
