@@ -18,11 +18,6 @@ function publish-notes {
     Write-Host "배포 완료: $msg"
 }
 
-
-  chcp 65001 | Out-Null                                                                                                                                                             
-  [Console]::OutputEncoding = [System.Text.Encoding]::UTF8                                                                                                                 
-
-
 # starship prompt
 if (-not (Get-Command starship -ErrorAction SilentlyContinue)) {
     $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
